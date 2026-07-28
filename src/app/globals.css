@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFF8EE;
+  --foreground: #3A2E22;
+
+  --color-brand-primary: #FCE7B8;
+  --color-brand-secondary: #FDEBC4;
+  --color-brand-support: #F4D79E;
+  --color-brand-accent: #E1C693;
+  --color-brand-cream: #FFF8EE;
+  --color-brand-ink: #3A2E22;
+  --color-brand-ink-light: #6B5D4C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-primary: #FCE7B8;
+  --color-brand-secondary: #FDEBC4;
+  --color-brand-support: #F4D79E;
+  --color-brand-accent: #E1C693;
+  --color-brand-cream: #FFF8EE;
+  --color-brand-ink: #3A2E22;
+  --color-brand-ink-light: #6B5D4C;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: var(--color-brand-accent);
+  color: #3A2E22;
+}
+
+@layer utilities {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-ink px-6 py-3 text-sm font-medium tracking-wide text-brand-cream transition-all duration-300 hover:bg-brand-ink-light hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-accent bg-white/60 px-6 py-3 text-sm font-medium tracking-wide text-brand-ink transition-all duration-300 hover:bg-brand-primary hover:shadow-md hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-medium tracking-wide text-white transition-all duration-300 hover:brightness-105 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl sm:text-4xl text-brand-ink tracking-tight;
+  }
+
+  .card-surface {
+    @apply rounded-2xl bg-white/70 backdrop-blur-sm shadow-[0_2px_20px_rgba(225,198,147,0.25)] border border-brand-accent/30;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-out both;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-brand-secondary/60 rounded-xl;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
